@@ -430,6 +430,28 @@ section p + p {
     line-height: 1.6;
 }
 
+/* Links para referências externas dentro dos cards. */
+main .card-atracao a.link-referencia {
+    display: inline-block;
+    margin: 14px 12px 0 0;
+    color: var(--cor-destaque);
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s ease-in-out;
+}
+
+/* Efeito visual ao passar o cursor sobre os links. */
+main .card-atracao a.link-referencia:hover {
+    color: var(--cor-texto);
+    text-decoration: underline;
+    transform: translateX(4px);
+}
+
+/* Destaque de acessibilidade ao navegar pelos links com o teclado. */
+main .card-atracao a.link-referencia:focus-visible {
+    outline: 2px solid var(--cor-destaque);
+    outline-offset: 4px;
+}
 
 /* =========================================================
    11. TABELA DE PROGRAMAÇÃO
