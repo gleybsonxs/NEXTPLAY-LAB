@@ -1,18 +1,48 @@
+
+/* =========================================================
+   1. VARIÁVEIS GLOBAIS
+   Centraliza cores, tipografia e efeitos utilizados no site.
+   Alterações nesta área permitem atualizar a identidade visual
+   sem precisar modificar individualmente cada seletor.
+   ========================================================= */
+
 :root {
-    /* Cores principais */
+    /* Cores básicas */
+    --preto: black;
+    --branco: white;
+
+    /* Cores principais da identidade visual */
     --cor-fundo: #07111F;
     --cor-fundo-secundario: #101F33;
     --cor-destaque: #43ECE6;
     --cor-texto: #FFFFFF;
     --cor-texto-secundario: #AAB7C8;
 
-    /* Cores com transparência */
+    /* Cores com transparência: utilizadas em bordas e efeitos visuais. */
     --cor-destaque-transparente: rgba(67, 236, 230, 0.5);
     --cor-borda-transparente: rgba(255, 255, 255, 0.15);
 
-    /* Tipografia */
+    /* Família tipográfica principal e alternativas de segurança. */
     --fonte-principal: Arial, Helvetica, sans-serif;
+
+    /* Cores complementares para gradientes, brilhos e painéis translúcidos. */
+    --cor-azul-gradiente: #102A43;
+    --cor-brilho-card: rgba(67, 236, 230, 0.12);
+    --cor-transparente: transparent;
+    --cor-brilho-fundo: rgba(67, 236, 230, 0.22);
+    --cor-painel-transparente: rgba(16, 31, 51, 0.65);
+
+    /* Sombra compartilhada por elementos que utilizam o efeito de painel. */
+    --sombra-ilha: 0 12px 40px rgba(0, 0, 0, 0.35);
 }
+
+
+/* =========================================================
+   2. CONFIGURAÇÕES GERAIS
+   O seletor universal aplica o box-sizing e remove as margens
+   e os preenchimentos padrão dos elementos.
+   O uso de border-box facilita o controle das dimensões.
+   ========================================================= */
 
 *, *::before, *::after {
     box-sizing: border-box;
@@ -20,25 +50,35 @@
     padding: 0;
 }
 
-/* Animações */
+
+/* =========================================================
+   3. TRANSIÇÕES ENTRE PÁGINAS
+   A API View Transitions permite aplicar animações durante
+   a navegação entre páginas compatíveis com esse recurso.
+   ========================================================= */
+
 @view-transition {
     navigation: auto;
 }
 
+/* Animação de saída da página atual. */
 ::view-transition-old(root) {
     animation: 200ms ease-out both desaparecer;
 }
 
+/* Animação de entrada da nova página. */
 ::view-transition-new(root) {
     animation: 300ms ease-in both aparecer;
 }
 
+/* Define o desaparecimento gradual do conteúdo. */
 @keyframes desaparecer {
     to {
         opacity: 0;
     }
 }
 
+/* Define o surgimento gradual do conteúdo. */
 @keyframes aparecer {
     from {
         opacity: 0;
@@ -49,21 +89,58 @@
     }
 }
 
+/* Suaviza a rolagem ao navegar por âncoras da página. */
+html {
+    scroll-behavior: smooth;
+}
+
+/* =========================================================
+   4. CONFIGURAÇÃO DO CORPO DA PÁGINA
+   Define o fundo, os efeitos de iluminação, a cor do texto
+   e a tipografia padrão utilizada em todo o documento.
+   ========================================================= */
+
 body {
     background-color: var(--cor-fundo);
+
+    /* Dois gradientes radiais criam pontos de iluminação no fundo. */
+    background-image:
+        radial-gradient(
+            circle at 15% 25%,
+            var(--cor-brilho-fundo),
+            var(--cor-transparente) 35%
+        ),
+        radial-gradient(
+            circle at 85% 65%,
+            var(--cor-brilho-card),
+            var(--cor-transparente) 35%
+        );
+
+    /* Mantém o posicionamento do fundo durante a rolagem da página. */
+    background-attachment: fixed;
+
     color: var(--cor-texto);
     font-family: var(--fonte-principal);
 }
+
+
+/* =========================================================
+   5. CABEÇALHO E BANNER
+   Organiza a imagem de identificação do evento e limita sua
+   largura para evitar que ultrapasse a área de visualização.
+   ========================================================= */
 
 header {
     text-align: center;
     padding: 24px 16px;
 }
 
+/* Faz o link que envolve o banner ocupar uma linha própria. */
 .logo-link {
     display: block;
 }
 
+/* Mantém a proporção original da imagem e limita sua largura máxima. */
 .banner-evento {
     display: block;
     width: 100%;
@@ -72,34 +149,72 @@ header {
     margin: 0 auto;
 }
 
-/* Navegação */
+
+/* =========================================================
+   6. NAVEGAÇÃO
+   Utiliza Flexbox para alinhar os links e permitir sua quebra
+   em novas linhas quando o espaço horizontal for insuficiente.
+   A posição fixa mantém o menu visível durante a rolagem.
+   ========================================================= */
 
 nav {
-    margin-top: 20px;
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+
+    /* Flexbox organiza os links em uma linha e permite sua quebra. */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    width: fit-content;
+    max-width: 94%;
+    padding: 12px;
+    margin: 0 auto 24px;
+
+    /* Transparência e desfoque criam o efeito de painel flutuante. */
+    background-color: var(--cor-painel-transparente);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    border: 1px solid var(--cor-borda-transparente);
+    border-radius: 16px;
+    box-shadow: var(--sombra-ilha);
 }
 
+/* Estilização padrão dos links de navegação. */
 nav a {
-    display: inline-block;
     background-color: var(--cor-destaque);
     color: var(--cor-fundo);
     text-decoration: none;
     padding: 10px 14px;
     border-radius: 6px;
     font-weight: bold;
-    transition: 0.3s;
+    transition: 0.3s ease-in-out;
 }
 
+/* Realce visual ao posicionar o cursor sobre um link. */
 nav a:hover {
     background-color: var(--cor-texto);
     transform: translateY(-2px);
 }
 
+/* Indicação visual de foco para navegação por teclado. */
 nav a:focus-visible {
     outline: 2px solid var(--cor-destaque);
     outline-offset: 3px;
 }
 
-/* Conteúdo principal */
+
+/* =========================================================
+   7. CONTEÚDO PRINCIPAL
+   Controla a largura geral da área de conteúdo e a apresentação
+   dos blocos que compõem as diferentes seções das páginas.
+   ========================================================= */
 
 main {
     width: 90%;
@@ -107,40 +222,117 @@ main {
     margin: 0 auto;
 }
 
+/* Espaçamento vertical padrão das seções. */
 section {
     padding: 40px 0;
-    border-bottom: 1px solid var(--cor-borda-transparente);
 }
 
+/*
+   Seletor de filho direto:
+   aplica o estilo de painel às seções que são filhas diretas
+   de main, exceto à seção de apresentação.
+*/
+main > section:not(.apresentacao) {
+    background-color: var(--cor-painel-transparente);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--cor-borda-transparente);
+    border-radius: 12px;
+    padding: 36px;
+    margin-bottom: 24px;
+}
+
+/* Estilo padrão dos links presentes no conteúdo principal,
+   preservando a aparência específica do link de destaque. */
+main a:not(.link-destaque) {
+    color: var(--cor-destaque);
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s ease-in-out;
+}
+
+/* Mudança de cor e sublinhado ao passar o cursor sobre os links. */
+main a:not(.link-destaque):hover {
+    color: var(--cor-texto);
+    text-decoration: underline;
+}
+
+/* Destaque de foco para acessibilidade por teclado. */
+main a:not(.link-destaque):focus-visible {
+    outline: 2px solid var(--cor-destaque);
+    outline-offset: 4px;
+}
+
+
+/* =========================================================
+   8. TIPOGRAFIA E TEXTOS
+   Define tamanhos, espaçamentos e limites de largura para
+   manter a leitura organizada em diferentes dimensões de tela.
+   ========================================================= */
+
+/* clamp() permite que o tamanho dos títulos varie conforme a tela,
+   respeitando os limites mínimo e máximo estabelecidos. */
 h1 {
     font-size: clamp(2rem, 5vw, 3.5rem);
 }
 
 h2 {
     font-size: clamp(1.5rem, 3vw, 2.25rem);
+    margin-bottom: 20px;
 }
 
+h3 {
+    font-size: 1.25rem;
+}
+
+/* Limita a largura dos parágrafos para favorecer a leitura. */
 p {
     line-height: 1.6;
     max-width: 70ch;
 }
 
+/* Adiciona espaçamento quando um parágrafo vem imediatamente após outro. */
+section p + p {
+    margin-top: 14px;
+}
+
+
+/* =========================================================
+   9. APRESENTAÇÃO DO EVENTO
+   Destaca o conteúdo introdutório com alinhamento central,
+   gradiente linear e espaçamento próprio.
+   ========================================================= */
+
 .apresentacao {
     text-align: center;
     padding: 80px 8px;
+
+    /* Gradiente linear utilizado como fundo da área de apresentação. */
+    background-image: linear-gradient(
+        110deg,
+        var(--cor-fundo),
+        var(--cor-azul-gradiente) 55%,
+        var(--cor-fundo)
+    );
+
+    border-radius: 15px;
+    margin-bottom: 48px;
 }
 
+/* Controla a largura do título e mantém seu alinhamento centralizado. */
 .titulo-principal {
     max-width: 850px;
     margin: 0 auto 24px;
 }
 
+/* Diferencia o texto introdutório do título principal. */
 .texto-apresentacao {
     color: var(--cor-texto-secundario);
     max-width: 650px;
     margin: 0 auto 30px;
 }
 
+/* Botão de destaque que direciona o visitante à programação. */
 .link-destaque {
     display: inline-block;
     background-color: var(--cor-destaque);
@@ -149,36 +341,46 @@ p {
     padding: 14px 24px;
     border-radius: 6px;
     font-weight: bold;
-    transition: 0.3s;
+    transition: 0.3s ease-in-out;
 }
 
+/* Efeito visual aplicado ao botão durante a interação. */
 .link-destaque:hover {
     background-color: var(--cor-texto);
     transform: translateY(-2px);
 }
 
+/* Indicação de foco para quem utiliza navegação por teclado. */
 .link-destaque:focus-visible {
     outline: 2px solid var(--cor-destaque);
     outline-offset: 4px;
 }
 
+/* Destaca a informação de data e horário na apresentação da programação. */
 .informacao-evento {
     color: var(--cor-destaque);
     font-weight: bold;
     margin: 0 auto;
 }
 
-/* Atrações do evento */
+
+/* =========================================================
+   10. ATRAÇÕES DO EVENTO
+   Utiliza CSS Grid para organizar os cartões em duas colunas.
+   Cada cartão representa uma área temática apresentada no HTML.
+   ========================================================= */
 
 .secao-atracoes {
     text-align: center;
 }
 
+/* Texto complementar que introduz a grade de atrações. */
 .texto-atracoes {
     color: var(--cor-texto-secundario);
     margin: 20px auto 35px;
 }
 
+/* Grid distribui os cartões em duas colunas de mesma proporção. */
 .grade-atracoes {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -186,26 +388,251 @@ p {
     list-style: none;
 }
 
+/* Aparência individual dos cartões de atração. */
 .card-atracao {
     background-color: var(--cor-fundo-secundario);
+
+    /* Gradiente radial cria um brilho discreto no interior do cartão. */
+    background-image: radial-gradient(
+        circle at top right,
+        var(--cor-brilho-card),
+        var(--cor-borda-transparente) 55%
+    );
+
     border: 1px solid var(--cor-borda-transparente);
-    border-radius: 8px;
+    border-radius: 15px;
     padding: 28px;
     text-align: left;
-    transition: 0.3s;
-} 
+    transition: 0.3s ease-in-out;
+}
 
+/* Realce do cartão ao passar o cursor, com elevação e mudança de borda. */
 .card-atracao:hover {
     border-color: var(--cor-destaque);
     transform: translateY(-4px);
 }
 
-.card-atracao h3 {
+/*
+   Seletores de filho direto:
+   aplicam estilos aos títulos e parágrafos que estão diretamente
+   dentro dos cartões, sem atingir elementos mais internos.
+*/
+
+/* Títulos dos cartões recebem a cor de destaque da identidade visual. */
+.card-atracao > h3 {
     color: var(--cor-destaque);
     margin-bottom: 14px;
 }
 
-.card-atracao p {
+/* Textos descritivos recebem a cor secundária e espaçamento de leitura. */
+.card-atracao > p {
     color: var(--cor-texto-secundario);
     line-height: 1.6;
+}
+
+
+/* =========================================================
+   11. TABELA DE PROGRAMAÇÃO
+   Organiza a apresentação das atividades e permite rolagem
+   horizontal quando a largura disponível for insuficiente.
+   ========================================================= */
+
+/* O contêiner preserva a largura da página e permite rolagem horizontal. */
+.tabela-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* Configura dimensões, alinhamento e junção das bordas da tabela. */
+.tabela-programacao {
+    width: 100%;
+    min-width: 700px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+/* Legenda que identifica a tabela e seu conteúdo. */
+.tabela-programacao caption {
+    color: var(--cor-texto-secundario);
+    padding: 20px 0 20px 0;
+    text-align: left;
+}
+
+/* Espaçamento interno e bordas aplicados às células e aos cabeçalhos. */
+.tabela-programacao th, 
+.tabela-programacao td {
+    padding: 16px;
+    border: 1px solid var(--preto);
+}
+
+/* Diferencia visualmente os títulos das colunas. */
+.tabela-programacao th {
+    background-color: var(--cor-destaque);
+    color: var(--cor-fundo);
+    font-weight: bold;
+}
+
+/* Define a cor dos dados apresentados nas células. */
+.tabela-programacao td {
+    color: var(--cor-texto-secundario);
+}
+
+/* nth-child(odd) seleciona as linhas em posições ímpares do corpo da tabela. */
+.tabela-programacao tbody tr:nth-child(odd) td {
+    background-color: var(--cor-fundo-secundario);
+}
+
+/* nth-child(even) seleciona as linhas em posições pares do corpo da tabela. */
+.tabela-programacao tbody tr:nth-child(even) td {
+    background-color: var(--cor-fundo);
+}
+
+/* Prepara a mudança gradual de fundo nas células durante a interação. */
+.tabela-programacao tbody td {
+    transition: background-color 0.3s ease-in-out;
+}
+
+/* Destaca a linha inteira quando o cursor passa sobre ela. */
+.tabela-programacao tbody tr:hover td {
+    background-color: var(--cor-destaque-transparente);
+    color: var(--preto);
+}
+
+
+/* =========================================================
+   12. RESPONSIVIDADE — TELAS DE ATÉ 700PX
+   Em larguras menores, a grade de atrações passa a ter uma
+   coluna e os espaçamentos dos painéis são reduzidos.
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+    /* Organiza os cartões verticalmente em uma única coluna. */
+    .grade-atracoes {
+        grid-template-columns: 1fr;
+    }
+
+    /* Reduz o preenchimento interno dos painéis. */
+    main > section:not(.apresentacao) {
+        padding: 24px;
+    }
+
+    /* Reduz o espaçamento da área de apresentação. */
+    .apresentacao {
+        padding: 60px 16px;
+    }
+
+    /* Mantém uma largura mínima para evitar a compressão excessiva da tabela. */
+    .tabela-programacao {
+        min-width: 650px;
+    }
+}
+
+
+/* =========================================================
+   13. RESPONSIVIDADE — TELAS DE ATÉ 480PX
+   Ajustes adicionais para celulares menores, reduzindo
+   larguras, espaçamentos e dimensões de alguns elementos.
+   ========================================================= */
+
+@media (max-width: 480px) {
+
+    /* Aproveita melhor a largura disponível em telas estreitas. */
+    main {
+        width: 94%;
+    }
+
+    /* Reduz o preenchimento interno dos painéis. */
+    main > section:not(.apresentacao) {
+        padding: 20px;
+    }
+
+    /* Ajusta o espaçamento da apresentação para celulares menores. */
+    .apresentacao {
+        padding: 48px 12px;
+    }
+
+    /* Reduz o espaço interno dos cartões de atração. */
+    .card-atracao {
+        padding: 22px;
+    }
+
+    /* Reduz o preenchimento dos links para acomodar o menu. */
+    nav a {
+        padding: 9px 12px;
+    }
+
+}
+
+
+/* =========================================================
+   14. RODAPÉ
+   Utiliza Flexbox para posicionar as informações do evento
+   e o link de retorno ao topo, permitindo quebra de linha
+   quando não houver espaço horizontal suficiente.
+   ========================================================= */
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+
+    /* Mantém o rodapé alinhado à largura máxima do conteúdo principal. */
+    width: 90%;
+    max-width: 1100px;
+    margin: 50px auto 24px;
+    padding: 24px 32px;
+
+    /* Repete o efeito de painel translúcido utilizado nas seções. */
+    background-color: var(--cor-painel-transparente);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    border: 1px solid var(--cor-borda-transparente);
+    border-radius: 20px;
+    box-shadow: var(--sombra-ilha);
+}
+
+/* Formatação básica dos parágrafos presentes no rodapé. */
+footer p {
+    color: var(--cor-texto-secundario);
+    margin: 6px auto;
+    font-weight: normal;
+}
+
+/* O primeiro parágrafo recebe destaque em relação ao texto complementar. */
+footer p:first-child {
+    color: var(--cor-texto);
+    font-weight: bold;
+}
+
+/* Estilização do link que permite retornar ao início da página. */
+footer a {
+    display: inline-block;
+    background-color: var(--cor-destaque);
+    color: var(--cor-fundo);
+    text-decoration: none;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: 0.3s ease-in-out;
+}
+
+/* Realce visual do link durante a interação. */
+footer a:hover {
+    background-color: var(--cor-texto);
+    transform: translateY(-2px);
+}
+
+/* Indicação de foco para navegação por teclado. */
+footer a:focus-visible {
+    outline: 2px solid var(--cor-destaque);
+    outline-offset: 4px;
+}
+
+/* Ajusta o espaçamento entre os textos que compõem as informações do rodapé. */
+.footer-info p {
+    margin: 4px 0;
 }

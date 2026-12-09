@@ -1,15 +1,23 @@
+
 <!DOCTYPE html>
 <html lang="pt-br">
     <head>
+        <!-- Define a codificação de caracteres e a adaptação da página a diferentes telas. -->
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <!-- Identificação da página exibida na aba do navegador. -->
         <title>Programação | NEXTPLAY LAB</title>
-        <link rel="icon" href="imagens/icon_aba.png" type="image/x-icon">
+
+        <!-- Ícone da aba e arquivo externo responsável pela apresentação visual do site. -->
+        <link rel="icon" href="imagens/icon_aba.png" type="image/png" sizes="32x32">
         <link rel="stylesheet" href="css/NextPlay_Lab.css">
     </head>
 
+    <!-- O id="topo" permite que o link do rodapé retorne ao início da página. -->
     <body id="topo">
 
+        <!-- Cabeçalho: mantém a identidade visual utilizada na página inicial. -->
         <header>
             <a href="index.html" class="logo-link">
                 <img
@@ -18,18 +26,21 @@
                     class="banner-evento"
                 >
             </a>
-
-            <nav>
-                <a href="index.html">Início</a>
-                <a href="programacao.html">Programação</a>
-                <a href="index.html#sobre">Sobre o evento</a>
-            </nav>
         </header>
 
+        <!-- Navegação principal: mantém o mesmo padrão entre as páginas do projeto. -->
+        <nav>
+            <a href="index.html">Início</a>
+            <a href="programacao.html">Programação</a>
+            <a href="index.html#sobre">Sobre o evento</a>
+        </nav>
+
+        <!-- Conteúdo principal da página de programação. -->
         <main>
 
+            <!-- Apresentação da agenda, com identificação da data e do horário do evento. -->
             <section id="apresentacao" class="apresentacao">
-                <h1  class="titulo-principal">Programação do evento</h1>
+                <h1 class="titulo-principal">Programação do evento</h1>
 
                 <p class="texto-apresentacao">
                     Um dia dedicado à descoberta, experimentação e exploração
@@ -41,62 +52,78 @@
                 </p>
             </section>
 
+            <!-- Agenda: organiza as atividades em formato de tabela. -->
             <section id="programacao">
                 <h2>Agenda de atividades</h2>
 
-                <table>
-                    <caption>
-                        Programação oficial do NEXTPLAY LAB 2026
-                    </caption>
+                <!-- O contêiner permite rolagem horizontal da tabela em telas estreitas. -->
+                <div class="tabela-container">
+                    <table class="tabela-programacao">
 
-                    <thead>
-                        <tr>
-                            <th>Horário</th>
-                            <th>Atividade</th>
-                            <th>Local / Responsável</th>
-                        </tr>
-                    </thead>
+                        <!-- Legenda que identifica o conteúdo apresentado na tabela. -->
+                        <caption>
+                            Programação oficial do NEXTPLAY LAB 2026
+                        </caption>
 
-                    <tbody>
-                        <tr>
-                            <td>09h00</td>
-                            <td>Abertura e apresentação</td>
-                            <td>Auditório principal</td>
-                        </tr>
+                        <!-- Cabeçalho: identifica a informação apresentada em cada coluna. -->
+                        <thead>
+                            <tr>
+                                <th>Horário</th>
+                                <th>Atividade</th>
+                                <th>Local / Responsável</th>
+                                <th>Descrição</th>
+                            </tr>
+                        </thead>
 
-                        <tr>
-                            <td>10h00</td>
-                            <td>Inteligência artificial na prática</td>
-                            <td>Espaço Innovation</td>
-                        </tr>
+                        <!-- Corpo: reúne as atividades previstas para o evento. -->
+                        <tbody>
+                            <tr>
+                                <td>09h00</td>
+                                <td>Abertura e apresentação</td>
+                                <td>Auditório principal</td>
+                                <td>Apresentação do evento e das experiências disponíveis.</td>
+                            </tr>
 
-                        <tr>
-                            <td>11h30</td>
-                            <td>Explorando a realidade virtual</td>
-                            <td>Arena Immersive</td>
-                        </tr>
+                            <tr>
+                                <td>10h00</td>
+                                <td>Inteligência artificial na prática</td>
+                                <td>Espaço Innovation</td>
+                                <td>Demonstrações de aplicações de inteligência artificial e automação.</td>
+                            </tr>
 
-                        <tr>
-                            <td>13h30</td>
-                            <td>O futuro do hardware</td>
-                            <td>Espaço Tech</td>
-                        </tr>
+                            <tr>
+                                <td>11h30</td>
+                                <td>Explorando a realidade virtual</td>
+                                <td>Arena Immersive</td>
+                                <td>Experimentação de ambientes digitais e experiências imersivas.</td>
+                            </tr>
 
-                        <tr>
-                            <td>15h00</td>
-                            <td>Desenvolvimento de jogos digitais</td>
-                            <td>Game Lab</td>
-                        </tr>
+                            <tr>
+                                <td>13h30</td>
+                                <td>O futuro do hardware</td>
+                                <td>Espaço Tech</td>
+                                <td>Apresentação de componentes e tecnologias de computação.</td>
+                            </tr>
 
-                        <tr>
-                            <td>17h00</td>
-                            <td>Encerramento e experiências finais</td>
-                            <td>Auditório principal</td>
-                        </tr>
-                    </tbody>
-                </table>
+                            <tr>
+                                <td>15h00</td>
+                                <td>Desenvolvimento de jogos digitais</td>
+                                <td>Game Lab</td>
+                                <td>Demonstração de processos de criação de jogos e experiências interativas.</td>
+                            </tr>
+
+                            <tr>
+                                <td>17h00</td>
+                                <td>Encerramento e experiências finais</td>
+                                <td>Auditório principal</td>
+                                <td>Encerramento das atividades e últimas experiências do evento.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </section>
 
+            <!-- Detalhamento: explica as áreas abordadas nas atividades da programação. -->
             <section id="detalhes">
                 <h2>Sobre as atividades</h2>
 
@@ -114,6 +141,7 @@
                 </p>
             </section>
 
+            <!-- Informações gerais: reúne os principais dados logísticos do evento. -->
             <section id="informacoes">
                 <h2>Informações gerais</h2>
 
@@ -123,6 +151,7 @@
                 <p>Entrada gratuita.</p>
             </section>
 
+            <!-- Retorno: oferece um caminho para conhecer a apresentação do evento. -->
             <section id="retorno">
                 <h2>Conheça o NEXTPLAY LAB</h2>
 
@@ -136,12 +165,14 @@
 
         </main>
 
+        <!-- Rodapé: mantém a identificação visual e o retorno ao topo da página. -->
         <footer>
-            <p>NEXTPLAY LAB 2026 — Tecnologia e Inovação.</p>
-            <p>Um espaço para descobrir o que vem a seguir.</p>
-            <a href="#topo">
-                Voltar ao topo ↑
-            </a>
+            <div class="footer-info">
+                <p><strong>NEXTPLAY LAB 2026 — Tecnologia e Inovação.</strong></p>
+                <p>Um espaço para descobrir o que vem a seguir.</p>
+            </div>
+
+            <a href="#topo">Voltar ao topo ↑</a>
         </footer>
     </body>
 </html>

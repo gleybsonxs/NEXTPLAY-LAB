@@ -1,15 +1,23 @@
+
 <!DOCTYPE html>
 <html lang="pt-br">
     <head>
+        <!-- Define a codificação de caracteres e a adaptação da página a diferentes telas. -->
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <!-- Identificação da página exibida na aba do navegador. -->
         <title>NEXTPLAY LAB | Tecnologia e Inovação</title>
-        <link rel="icon" href="imagens/icon_aba.png" type="image/x-icon">
+
+        <!-- Ícone da aba e arquivo externo responsável pela apresentação visual do site. -->
+        <link rel="icon" href="imagens/icon_aba.png" type="image/png" sizes="32x32">
         <link rel="stylesheet" href="css/NextPlay_Lab.css">
     </head>
 
+    <!-- O id="topo" permite que o link do rodapé retorne ao início da página. -->
     <body id="topo">
 
+        <!-- Cabeçalho: apresenta a identidade visual do evento por meio do banner. -->
         <header>
             <a href="index.html" class="logo-link">
                 <img
@@ -18,16 +26,19 @@
                     class="banner-evento"
                 >
             </a>
-
-            <nav>
-                <a href="index.html">Início</a>
-                <a href="programacao.html">Programação</a>
-                <a href="#sobre">Sobre o evento</a>
-            </nav>
         </header>
 
+        <!-- Navegação principal: permite acessar as páginas e seções do projeto. -->
+        <nav>
+            <a href="index.html">Início</a>
+            <a href="programacao.html">Programação</a>
+            <a href="index.html#sobre">Sobre o evento</a>
+        </nav>
+
+        <!-- Conteúdo principal da página inicial. -->
         <main>
 
+            <!-- Apresentação: introduz o evento e destaca o acesso à programação. -->
             <section id="inicio" class="apresentacao">
                 <h1 class="titulo-principal">
                     O futuro começa com novas possibilidades.
@@ -44,6 +55,7 @@
                 
             </section>
 
+            <!-- Sobre o evento: reúne sua proposta, data, horário e localização. -->
             <section id="sobre">
                 <h2>Sobre o evento</h2>
 
@@ -59,17 +71,19 @@
                     em Recife, Pernambuco.
                 </p>
             </section>
-
+            
+            <!-- Atrações: apresenta as principais áreas tecnológicas do evento. -->
             <section id="atracoes" class="secao-atracoes">
                 <h2>O que você encontrará</h2>
-
                 <p class="texto-atracoes">
                     Explore diferentes áreas da tecnologia e descubra novas
                     possibilidades de criação e inovação.
                 </p>
-                <ul class="grade-atracoes">
 
+                <!-- Lista sem marcadores padrão, organizada visualmente com CSS Grid. -->
+                <ul class="grade-atracoes">
                     <li>
+                        <!-- Cada article representa um cartão independente de atração. -->
                         <article class="card-atracao">
                             <h3>Inteligência artificial</h3>
                             <p>
@@ -108,10 +122,10 @@
                             </p>
                         </article>
                     </li>
-
                 </ul>
             </section>
 
+            <!-- Chamada para ação: direciona o visitante à programação completa. -->
             <section id="participar">
                 <h2>Descubra novas possibilidades</h2>
 
@@ -123,6 +137,7 @@
                 <a href="programacao.html">Ver programação completa</a>
             </section>
 
+            <!-- Referência externa: oferece acesso a uma fonte institucional sobre tecnologia. -->
             <section id="referencia">
                 <h2>Conheça mais sobre tecnologia</h2>
 
@@ -143,12 +158,14 @@
 
         </main>
 
+        <!-- Rodapé: apresenta a identificação do evento e o link de retorno ao topo. -->
         <footer>
-            <p>NEXTPLAY LAB 2026 — Tecnologia e Inovação.</p>
-            <p>Um espaço para descobrir o que vem a seguir.</p>
-            <a href="#topo">
-                Voltar ao topo ↑
-            </a>
+            <div class="footer-info">
+                <p><strong>NEXTPLAY LAB 2026 — Tecnologia e Inovação.</strong></p>
+                <p>Um espaço para descobrir o que vem a seguir.</p>
+            </div>
+
+            <a href="#topo">Voltar ao topo ↑</a>
         </footer>
     </body>
 </html>
