@@ -599,62 +599,52 @@ footer {
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 16px;
+    gap: 20px;
 
-    /* Mantém o rodapé alinhado à largura máxima do conteúdo principal. */
     width: 90%;
     max-width: 1100px;
     margin: 50px auto 24px;
     padding: 24px 32px;
 
-    /* Repete o efeito de painel translúcido utilizado nas seções. */
     background-color: var(--cor-painel-transparente);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-
+    backdrop-filter: blur(12px);
     border: 1px solid var(--cor-borda-transparente);
     border-radius: 20px;
     box-shadow: var(--sombra-ilha);
 }
 
-/* Formatação básica dos parágrafos presentes no rodapé. */
-footer p {
+/* Textos informativos do rodapé. */
+.footer-info p {
+    margin: 4px 0;
     color: var(--cor-texto-secundario);
-    margin: 6px auto;
     font-weight: normal;
 }
 
-/* O primeiro parágrafo recebe destaque em relação ao texto complementar. */
+/* Mantém a primeira linha com peso normal. */
 footer p:first-child {
     color: var(--cor-texto);
+    font-weight: normal;
+}
+
+/* Destaca somente o nome do evento. */
+footer p:first-child strong {
     font-weight: bold;
 }
 
-/* Estilização do link que permite retornar ao início da página. */
+/* Link para retornar ao início da página. */
 footer a {
-    display: inline-block;
-    background-color: var(--cor-destaque);
-    color: var(--cor-fundo);
-    text-decoration: none;
-    padding: 10px 14px;
-    border-radius: 6px;
+    color: var(--cor-destaque);
     font-weight: bold;
+    text-decoration: none;
     transition: 0.3s ease-in-out;
 }
 
-/* Realce visual do link durante a interação. */
 footer a:hover {
-    background-color: var(--cor-texto);
+    color: var(--cor-texto);
     transform: translateY(-2px);
 }
 
-/* Indicação de foco para navegação por teclado. */
 footer a:focus-visible {
     outline: 2px solid var(--cor-destaque);
     outline-offset: 4px;
-}
-
-/* Ajusta o espaçamento entre os textos que compõem as informações do rodapé. */
-.footer-info p {
-    margin: 4px 0;
 }
